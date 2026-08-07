@@ -1,0 +1,64 @@
+# effect is one of: none, recoil, drain, multi, sure_hit, confuse
+# power 0 means a status move.
+
+# --- fire ---
+- {id: overheat,       name: Overheat,        type: fire,  power: 120, accuracy: 85,  effect: none}
+- {id: fire_blast,     name: Fire Blast,      type: fire,  power: 110, accuracy: 85,  effect: none}
+- {id: fire_cannon,    name: Fire Cannon,     type: fire,  power: 90,  accuracy: 95,  effect: none}
+- {id: flame_kick,     name: Flame Kick,      type: fire,  power: 75,  accuracy: 100, effect: none}
+- {id: fire_punch,     name: Fire Punch,      type: fire,  power: 65,  accuracy: 100, effect: none}
+
+# --- water ---
+# NOTE: the move keeps the name "Water Cannon"; the starter dragon that shared
+# this name was renamed to Aquacannon. See docs in README.
+- {id: water_cannon,   name: Water Cannon,    type: water, power: 95,  accuracy: 95,  effect: none}
+- {id: water_shuriken, name: Water Shuriken,  type: water, power: 45,  accuracy: 100, effect: multi}
+- {id: water_pulse,    name: Water Pulse,     type: water, power: 70,  accuracy: 100, effect: none}
+- {id: water_gun,      name: Water Gun,       type: water, power: 50,  accuracy: 100, effect: none}
+- {id: tsunami,        name: Tsunami,         type: water, power: 120, accuracy: 80,  effect: none}
+- {id: wave_slash,     name: Wave Slash,      type: water, power: 75,  accuracy: 100, effect: none}
+- {id: gigadrain,      name: Gigadrain,       type: water, power: 70,  accuracy: 100, effect: drain}
+
+# --- earth ---
+- {id: leaf_blast,     name: Leaf Blast,      type: earth, power: 90,  accuracy: 95,  effect: none}
+- {id: wood_hammer,    name: Wood Hammer,     type: earth, power: 110, accuracy: 85,  effect: recoil}
+- {id: earth_smash,    name: Earth Smash,     type: earth, power: 100, accuracy: 90,  effect: none}
+- {id: smash,          name: Smash,           type: earth, power: 60,  accuracy: 100, effect: none}
+- {id: rock_smash,     name: Rock Smash,      type: earth, power: 55,  accuracy: 100, effect: none}
+
+# --- wind ---
+# NOTE: "Swift Kick" appeared under both wind and fighting in the design notes.
+# It is kept as a fighting move; the wind version is renamed Gale Kick.
+- {id: air_slash,      name: Air Slash,       type: wind,  power: 75,  accuracy: 95,  effect: none}
+- {id: aerial_ace,     name: Aerial Ace,      type: wind,  power: 60,  accuracy: 100, effect: sure_hit}
+- {id: tornado,        name: Tornado,         type: wind,  power: 100, accuracy: 85,  effect: none}
+- {id: gale_kick,      name: Gale Kick,       type: wind,  power: 70,  accuracy: 100, effect: none}
+- {id: air_kick,       name: Air Kick,        type: wind,  power: 55,  accuracy: 100, effect: none}
+
+# --- fighting ---
+- {id: swift_kick,     name: Swift Kick,      type: fighting, power: 70,  accuracy: 100, effect: none}
+- {id: op_punch,       name: OP Punch,        type: fighting, power: 130, accuracy: 75,  effect: none}
+- {id: takedown,       name: Takedown,        type: fighting, power: 100, accuracy: 90,  effect: recoil}
+- {id: circle_kick,    name: Circle Kick,     type: fighting, power: 65,  accuracy: 100, effect: none}
+- {id: multipunch,     name: Multipunch,      type: fighting, power: 25,  accuracy: 95,  effect: multi}
+- {id: double_punch,   name: Double Punch,    type: fighting, power: 40,  accuracy: 100, effect: multi}
+- {id: headbutt,       name: Headbutt,        type: fighting, power: 70,  accuracy: 100, effect: none}
+- {id: multislash,     name: Multislash,      type: fighting, power: 30,  accuracy: 95,  effect: multi}
+
+# --- gravity ---
+- {id: gravity_hammer,   name: Gravity Hammer,   type: gravity, power: 105, accuracy: 90, effect: none}
+- {id: galaxy_smash,     name: Galaxy Smash,     type: gravity, power: 120, accuracy: 80, effect: none}
+- {id: worldwide_kick,   name: Worldwide Kick,   type: gravity, power: 85,  accuracy: 95, effect: none}
+- {id: galaxy_takedown,  name: Galaxy Takedown,  type: gravity, power: 110, accuracy: 85, effect: recoil}
+- {id: sun_kick,         name: Sun Kick,         type: gravity, power: 75,  accuracy: 100, effect: none}
+- {id: solar_destroyer,  name: Solar Destroyer,  type: gravity, power: 140, accuracy: 75, effect: none}
+
+# --- darkness ---
+- {id: shadow_punch,   name: Shadow Punch,    type: darkness, power: 60, accuracy: 100, effect: sure_hit}
+- {id: dark_poles,     name: Dark Poles,      type: darkness, power: 80, accuracy: 95,  effect: none}
+- {id: dark_smash,     name: Dark Smash,      type: darkness, power: 95, accuracy: 90,  effect: none}
+- {id: dark_slash,     name: Dark Slash,      type: darkness, power: 70, accuracy: 100, effect: none}
+- {id: dark_blade,     name: Dark Blade,      type: darkness, power: 85, accuracy: 95,  effect: none}
+- {id: shadow_kick,    name: Shadow Kick,     type: darkness, power: 75, accuracy: 100, effect: none}
+- {id: shadow_gun,     name: Shadow Gun,      type: darkness, power: 65, accuracy: 100, effect: none}
+- {id: mind_control,   name: Mind Control,    type: darkness, power: 0,  accuracy: 85,  effect: confuse}

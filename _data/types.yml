@@ -1,0 +1,63 @@
+# Elemental types. `strong_against` drives the whole effectiveness chart:
+#   attacker strong against defender -> 2.0x
+#   defender strong against attacker -> 0.5x
+#   otherwise                        -> 1.0x
+# Two rings plus three cross-links. Keep it small enough to memorise.
+#   fire > earth > wind > water > fire
+#   fighting > darkness > gravity > fighting
+
+- id: fire
+  name: Fire
+  palette:
+    body: "#bc4b2c"
+    light: "#dd7d51"
+    accent: "#eeb845"
+  strong_against: [earth, darkness]
+
+- id: water
+  name: Water
+  palette:
+    body: "#356b98"
+    light: "#74a9cb"
+    accent: "#bcdeeb"
+  strong_against: [fire]
+
+- id: earth
+  name: Earth
+  palette:
+    body: "#527a33"
+    light: "#86b055"
+    accent: "#d2bb80"
+  strong_against: [wind]
+
+- id: wind
+  name: Wind
+  palette:
+    body: "#72909e"
+    light: "#b0c4cf"
+    accent: "#e6eff3"
+  strong_against: [water]
+
+- id: fighting
+  name: Fighting
+  palette:
+    body: "#964d2c"
+    light: "#c07c52"
+    accent: "#dec8a4"
+  strong_against: [darkness, earth]
+
+- id: gravity
+  name: Gravity
+  palette:
+    body: "#433770"
+    light: "#7566ab"
+    accent: "#d8bf60"
+  strong_against: [fighting, water]
+
+- id: darkness
+  name: Darkness
+  palette:
+    body: "#342e3c"
+    light: "#5c5268"
+    accent: "#946fbd"
+  strong_against: [gravity]

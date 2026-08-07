@@ -1,0 +1,71 @@
+# Life stages. `min_age` is inclusive; the last stage runs to infinity.
+# Everything under `render` is consumed directly by assets/js/dragon.js —
+# it drives both size and accumulated battle wear.
+
+- id: baby
+  name: Baby
+  min_age: 0
+  render:
+    scale: 0.52
+    head: 1.55
+    neck: 0.30
+    wing: 0.50
+    horn: 0.22
+    spikes: 3
+    scars: 0
+    armor: false
+    tears: 0
+    eye: soft
+    blade: false
+    horn_count: 1
+
+- id: teen
+  name: Teen
+  min_age: 15
+  render:
+    scale: 0.74
+    head: 1.16
+    neck: 0.70
+    wing: 0.92
+    horn: 0.62
+    spikes: 5
+    scars: 1
+    armor: false
+    tears: 0
+    eye: soft
+    blade: false
+    horn_count: 2
+
+- id: adult
+  name: Adult
+  min_age: 30
+  render:
+    scale: 0.95
+    head: 1.00
+    neck: 1.00
+    wing: 1.28
+    horn: 1.05
+    spikes: 7
+    scars: 3
+    armor: true
+    tears: 1
+    eye: slit
+    blade: true
+    horn_count: 2
+
+- id: grandbeast
+  name: Grandbeast
+  min_age: 100
+  render:
+    scale: 1.15
+    head: 0.95
+    neck: 1.32
+    wing: 1.62
+    horn: 1.60
+    spikes: 9
+    scars: 7
+    armor: true
+    tears: 4
+    eye: glow
+    blade: true
+    horn_count: 3

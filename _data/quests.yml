@@ -1,0 +1,21 @@
+# The three grandbeast quests. Completing all of them unlocks the Rite,
+# which is what actually lets meat raise a dragon past the adult ceiling.
+# `check` names a predicate implemented in assets/js/state.js.
+
+- id: feed_adult
+  name: Feed the elder
+  description: Feed meat to a dragon that has reached adult age.
+  check: fed_an_adult
+  reward_meat: 10
+
+- id: teach_move
+  name: Teach an old drake new tricks
+  description: Teach a starter dragon a move it did not hatch with.
+  check: taught_starter_move
+  reward_meat: 10
+
+- id: four_types
+  name: Four winds
+  description: Have four dragons of four different types in your hall.
+  check: four_distinct_types
+  reward_meat: 20

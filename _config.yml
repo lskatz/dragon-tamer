@@ -1,0 +1,18 @@
+title: Dragon Tamer
+description: Raise dragons on meat, fight them one on one, and earn the Rite of the Grandbeast.
+url: https://lskatz.github.io
+baseurl: /dragon-tamer
+
+# The game is a single page plus static assets; no plugins needed.
+plugins: []
+
+exclude:
+  - Makefile
+  - README.md
+  - tools/
+  - Gemfile
+  - Gemfile.lock
+  - vendor/
+
+# _data is compiled into assets/data/game.json by tools/build_data.py.
+# Jekyll copies that file through as a static asset; it is not committed.

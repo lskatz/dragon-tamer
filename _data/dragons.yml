@@ -1,0 +1,219 @@
+# Every dragon has exactly one type. Learnset ages must be >= 1, and every
+# dragon needs a move available at age 1 or it cannot fight when it hatches.
+# `tame_cost` is the meat thrown to tame a wild one. Starters are free.
+
+- id: wildfire
+  name: Wildfire
+  type: fire
+  starter: true
+  tame_cost: 12
+  base: {hp: 46, atk: 52, def: 40, spd: 48}
+  learnset:
+    - {move: fire_punch, age: 1}
+    - {move: flame_kick, age: 8}
+    - {move: fire_cannon, age: 18}
+    - {move: fire_blast, age: 34}
+    - {move: overheat, age: 60}
+
+- id: emberwyrm
+  name: Emberwyrm
+  type: fire
+  starter: false
+  tame_cost: 14
+  base: {hp: 52, atk: 48, def: 46, spd: 40}
+  learnset:
+    - {move: fire_punch, age: 1}
+    - {move: fire_cannon, age: 12}
+    - {move: fire_blast, age: 30}
+    - {move: overheat, age: 55}
+
+- id: cindermaw
+  name: Cindermaw
+  type: fire
+  starter: false
+  tame_cost: 18
+  base: {hp: 58, atk: 56, def: 44, spd: 34}
+  learnset:
+    - {move: flame_kick, age: 1}
+    - {move: fire_blast, age: 20}
+    - {move: overheat, age: 45}
+
+- id: aquacannon
+  name: Aquacannon
+  type: water
+  starter: true
+  tame_cost: 12
+  base: {hp: 50, atk: 46, def: 46, spd: 44}
+  learnset:
+    - {move: water_gun, age: 1}
+    - {move: water_pulse, age: 8}
+    - {move: water_cannon, age: 18}
+    - {move: wave_slash, age: 30}
+    - {move: tsunami, age: 60}
+
+- id: tidecoil
+  name: Tidecoil
+  type: water
+  starter: false
+  tame_cost: 15
+  base: {hp: 54, atk: 44, def: 50, spd: 38}
+  learnset:
+    - {move: water_gun, age: 1}
+    - {move: water_shuriken, age: 10}
+    - {move: gigadrain, age: 26}
+    - {move: tsunami, age: 52}
+
+- id: frostgill
+  name: Frostgill
+  type: water
+  starter: false
+  tame_cost: 16
+  base: {hp: 44, atk: 50, def: 42, spd: 54}
+  learnset:
+    - {move: water_gun, age: 1}
+    - {move: wave_slash, age: 14}
+    - {move: water_cannon, age: 32}
+
+- id: leaf_drake
+  name: Leaf Drake
+  type: earth
+  starter: true
+  tame_cost: 12
+  base: {hp: 52, atk: 48, def: 50, spd: 36}
+  learnset:
+    - {move: smash, age: 1}
+    - {move: rock_smash, age: 8}
+    - {move: leaf_blast, age: 18}
+    - {move: earth_smash, age: 34}
+    - {move: wood_hammer, age: 60}
+
+- id: bouldermaw
+  name: Bouldermaw
+  type: earth
+  starter: false
+  tame_cost: 17
+  base: {hp: 62, atk: 50, def: 58, spd: 26}
+  learnset:
+    - {move: smash, age: 1}
+    - {move: rock_smash, age: 12}
+    - {move: earth_smash, age: 28}
+    - {move: wood_hammer, age: 55}
+
+- id: mosshorn
+  name: Mosshorn
+  type: earth
+  starter: false
+  tame_cost: 13
+  base: {hp: 48, atk: 44, def: 48, spd: 42}
+  learnset:
+    - {move: smash, age: 1}
+    - {move: leaf_blast, age: 16}
+    - {move: earth_smash, age: 38}
+
+- id: wind_blast
+  name: Wind Blast
+  type: wind
+  starter: true
+  tame_cost: 12
+  base: {hp: 44, atk: 46, def: 38, spd: 58}
+  learnset:
+    - {move: air_kick, age: 1}
+    - {move: aerial_ace, age: 8}
+    - {move: air_slash, age: 18}
+    - {move: gale_kick, age: 30}
+    - {move: tornado, age: 60}
+
+- id: galewing
+  name: Galewing
+  type: wind
+  starter: false
+  tame_cost: 15
+  base: {hp: 46, atk: 50, def: 40, spd: 56}
+  learnset:
+    - {move: air_kick, age: 1}
+    - {move: air_slash, age: 14}
+    - {move: tornado, age: 36}
+
+- id: skyrender
+  name: Skyrender
+  type: wind
+  starter: false
+  tame_cost: 20
+  base: {hp: 50, atk: 58, def: 42, spd: 52}
+  learnset:
+    - {move: aerial_ace, age: 1}
+    - {move: gale_kick, age: 20}
+    - {move: tornado, age: 44}
+
+- id: ironfist
+  name: Ironfist
+  type: fighting
+  starter: false
+  tame_cost: 18
+  base: {hp: 56, atk: 60, def: 46, spd: 40}
+  learnset:
+    - {move: headbutt, age: 1}
+    - {move: double_punch, age: 10}
+    - {move: circle_kick, age: 22}
+    - {move: takedown, age: 40}
+    - {move: op_punch, age: 70}
+
+- id: brawltooth
+  name: Brawltooth
+  type: fighting
+  starter: false
+  tame_cost: 16
+  base: {hp: 50, atk: 56, def: 42, spd: 48}
+  learnset:
+    - {move: swift_kick, age: 1}
+    - {move: multipunch, age: 12}
+    - {move: multislash, age: 26}
+    - {move: takedown, age: 48}
+
+- id: voidhorn
+  name: Voidhorn
+  type: gravity
+  starter: false
+  tame_cost: 24
+  base: {hp: 58, atk: 58, def: 52, spd: 34}
+  learnset:
+    - {move: sun_kick, age: 1}
+    - {move: worldwide_kick, age: 18}
+    - {move: gravity_hammer, age: 40}
+    - {move: solar_destroyer, age: 80}
+
+- id: starcrusher
+  name: Starcrusher
+  type: gravity
+  starter: false
+  tame_cost: 26
+  base: {hp: 64, atk: 62, def: 54, spd: 28}
+  learnset:
+    - {move: sun_kick, age: 1}
+    - {move: galaxy_smash, age: 30}
+    - {move: galaxy_takedown, age: 55}
+    - {move: solar_destroyer, age: 90}
+
+- id: nightmaw
+  name: Nightmaw
+  type: darkness
+  starter: false
+  tame_cost: 20
+  base: {hp: 48, atk: 56, def: 42, spd: 52}
+  learnset:
+    - {move: shadow_punch, age: 1}
+    - {move: dark_slash, age: 14}
+    - {move: dark_smash, age: 32}
+    - {move: mind_control, age: 60}
+
+- id: umbrafang
+  name: Umbrafang
+  type: darkness
+  starter: false
+  tame_cost: 22
+  base: {hp: 54, atk: 58, def: 46, spd: 44}
+  learnset:
+    - {move: shadow_gun, age: 1}
+    - {move: shadow_kick, age: 16}
+    - {move: dark_poles, age: 30}
+    - {move: dark_blade, age: 50}
