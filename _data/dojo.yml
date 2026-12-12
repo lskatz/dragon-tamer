@@ -1,0 +1,126 @@
+# Sunforge Dojo: where every new game starts.
+#
+# `mentor_dragon` must be a dragon with `mentor: true` in dragons.yml.
+# `sparring` maps each starter type to the dragon it faces in the practice
+# fight; the starter's type must be strong against the sparring dragon's type,
+# so the type lesson pays off immediately.
+#
+# Every quiz answer names a starter type. The type picked most often decides
+# the starter; ties go to whichever tied type was picked most recently.
+#
+# `script` holds what the master says, section by section. A page is either a
+# plain string or {say: ..., show: ...}. `show` puts a picture beside the
+# speech: mentor, starter, moves, types or keys. Placeholders in braces are
+# filled in by assets/js/dojo.js.
+
+master: The Solar One
+school: Sunforge Dojo
+mentor_dragon: solar_smasher
+mentor_age: 150   # shown in Titan form, which is the whole point
+
+sparring:
+  fire: mosshorn      # fire beats earth
+  water: emberwyrm    # water beats fire
+  earth: galewing     # earth beats wind
+  wind: frostgill     # wind beats water
+
+quiz:
+  - ask: A storm is rolling in over the mountains. What do you do?
+    answers:
+      - {type: earth, text: Dig in somewhere sheltered and wait it out.}
+      - {type: fire,  text: Light a bonfire and dare the storm to put it out.}
+      - {type: wind,  text: Climb the highest peak to feel it hit.}
+      - {type: water, text: Walk down to the river and listen to the rain.}
+  - ask: A wild dragon blocks the road. What is your first move?
+    answers:
+      - {type: water, text: Watch how it moves, then answer.}
+      - {type: wind,  text: Run circles around it until it tires.}
+      - {type: fire,  text: Charge before it has time to think.}
+      - {type: earth, text: Stand your ground and let it come to you.}
+  - ask: Which treasure would you keep?
+    answers:
+      - {type: fire,  text: A sword still warm from the forge.}
+      - {type: earth, text: A seed from the oldest tree in the world.}
+      - {type: water, text: A pearl from the deepest sea.}
+      - {type: wind,  text: A feather that never touches the ground.}
+  - ask: What would your friends call you?
+    answers:
+      - {type: wind,  text: Quick.}
+      - {type: water, text: Calm.}
+      - {type: earth, text: Steady.}
+      - {type: fire,  text: Fearless.}
+  - ask: Where would you build your dragon hall?
+    answers:
+      - {type: water, text: On a cliff above the ocean.}
+      - {type: fire,  text: Inside a sleeping volcano.}
+      - {type: wind,  text: On an island floating in the clouds.}
+      - {type: earth, text: Deep in an ancient forest.}
+
+script:
+  welcome:
+    - say: Welcome to {school}. I am {master}, and this is my dragon, {mentor}.
+      show: mentor
+    - say: "{mentor} is a galaxy dragon of the gravity type, with the strength of a Titan. Long ago it was a baby, just like the dragon you are about to meet."
+      show: mentor
+    - say: Every tamer here starts the same way. Answer my questions honestly, and I will know which dragon is meant for you.
+      show: mentor
+
+  chosen:
+    - say: I see it now. You are {a_type} tamer, and your dragon is {dragon}.
+      show: starter
+    - say: "{dragon} is only a baby, age 1. Feed it, train it, and it will grow strong. Now let me teach you how to fight."
+      show: starter
+
+  returning:
+    - say: Welcome, tamer. I am {master}, master of {school}, and this is {mentor}.
+      show: mentor
+    - say: You have been training on your own. Let me show you the way it is done here, with {dragon}.
+      show: starter
+
+  moves:
+    - say: Every dragon fights with its moves. {dragon} knows {first_move}.
+      show: moves
+    - say: In a fight, press 1, 2, 3 or 4 on your keyboard to use the move in that slot. You can click the buttons too.
+      show: moves
+    - say: Each move has power, which is how hard it hits, and accuracy, which is how often it lands. The biggest moves miss more often.
+      show: moves
+    - say: "Some moves are special. Multi-hit strikes two to four times. Drain heals your dragon. Recoil hurts your own dragon a little. Sure-hit never misses."
+    - say: A dragon holds four moves. As it gets older it can learn new ones from the Moves button in your Hall. When all four slots are full, it must forget one to learn another.
+
+  types:
+    - say: Every dragon has a type, and every type has a weakness.
+      show: types
+    - say: Fire beats earth. Earth beats wind. Wind beats water. Water beats fire.
+      show: types
+    - say: Fighting beats darkness. Darkness beats gravity. Gravity beats fighting. Fire also burns darkness, fighting breaks earth, and gravity crushes water.
+      show: types
+    - say: A strong hit does double damage, and the battle log will say "it's devastating". A weak hit does half damage and "barely lands". A move that matches your dragon's own type hits harder too.
+      show: types
+
+  practice:
+    - say: Enough talk. {sparring} is waiting in the ring. It is {sparring_type}, and {type} beats {sparring_type}. Press 1 to use {first_move}!
+
+  practice_won:
+    - say: Well fought! That is how you defeat an enemy. Choose moves its type is weak to, and keep attacking until it is down.
+      show: starter
+    - say: "In the Wilds, a win brings home {win_meat} meat. Even a loss brings home {loss_meat}."
+
+  world:
+    - say: Meat is everything to a tamer. You get some every day, more from hunting in your Hall, from battles, and from finishing quests.
+    - say: Feed your dragon one meat and it grows one year older. Older dragons are stronger, because age is their level.
+    - say: After you beat a wild dragon, press T to tame it with meat. Collect dragons of different types, because the quests will ask for it.
+    - say: Dragons stop growing at age {ceiling} until you earn the Rite of the Grandbeast. Finish the three trials in Quests to earn it.
+    - say: To get around, press H for your Hall, W for the Wilds, Q for Quests and D to come back here to the dojo. Enter continues and Esc goes back.
+      show: keys
+
+  titan:
+    - say: One last thing. Look closely at {mentor}.
+      show: mentor
+    - say: A dragon that reaches age {titan_age} awakens as a Titan. It grows huge, wears armor of stone, glows from the inside, and becomes far stronger. {mentor} is a Titan.
+      show: mentor
+    - say: Raise {dragon} well, and one day it will awaken too.
+      show: starter
+
+  graduate:
+    - say: Your training at {school} is complete. Go, tamer. The Wilds are waiting.
+      show: starter

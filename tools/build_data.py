@@ -49,6 +49,7 @@ def build(data_dir: Path, out_path: Path) -> dict:
 
     payload = {
         "schema": 1,
+        "version": validate.read_version(),
         "rules": data["rules"],
         "types": {t["id"]: t for t in data["types"]},
         "effectiveness": effectiveness_matrix(data["types"]),
@@ -56,6 +57,7 @@ def build(data_dir: Path, out_path: Path) -> dict:
         "dragons": {d["id"]: d for d in data["dragons"]},
         "stages": data["stages"],
         "quests": data["quests"],
+        "dojo": data["dojo"],
     }
 
     out_path.parent.mkdir(parents=True, exist_ok=True)

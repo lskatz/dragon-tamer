@@ -7,24 +7,44 @@ Static site, no server, no framework, no build step for the frontend.
 
 ## The loop
 
-You start at age 10 — the prologue covers years 0 through 9 — and choose one of
-four starters. Every real calendar day advances your age by one year. Meat is
+You start at age 10 — the prologue covers years 0 through 9 — at **Sunforge
+Dojo**, where the master, The Solar One, and his galaxy dragon Solar Smasher
+greet you. A short "what kind of tamer are you?" quiz decides which of the four
+starters you get, and five lessons teach the controls, moves, types, a practice
+fight, meat and taming. Every real calendar day advances your age by one year. Meat is
 the only currency: it tames wild dragons and it ages the ones you already have,
 one meat per year. Meat comes from winning battles, a daily allowance, hunting,
 and quest rewards.
 
 Dragons cap at age 30 until you complete all three trials and earn the **Rite of
-the Grandbeast**. After that, meat works all the way to 100.
+the Grandbeast**. After that, meat keeps working, and at 150 a dragon awakens
+as a **Titan**: rock armour, a crown of horns, a glow from within, and every
+stat multiplied by `titan_stat_bonus` (1.25).
 
 | Stage | Ages |
 |---|---|
 | Baby | 0–14 |
 | Teen | 15–29 |
 | Adult | 30–99 |
-| Grandbeast | 100+ |
+| Grandbeast | 100–149 |
+| Titan | 150+ |
 
 Age doubles as level: an older dragon has better stats, so feeding is the same
 action as levelling up.
+
+## Controls
+
+| Key | Action |
+|---|---|
+| `1`–`4` | Use the move in that slot (and answer the dojo quiz) |
+| `Enter` / `Space` | Next, or continue after a fight |
+| `T` | Tame a wild dragon you just beat |
+| `H` `W` `Q` `D` | Hall, Wilds, Quests, Dojo |
+| `Esc` | Back, or skip the training |
+
+Any button with a `data-key` attribute is pressable from the keyboard; one
+listener in `ui.js` finds the button and clicks it, so a shortcut can never do
+something the button would not.
 
 ## Getting it running
 
@@ -48,6 +68,7 @@ tools/test_data.py    TAP runner over the same rules
 assets/js/dragon.js   procedural SVG renderer (no sprite assets at all)
 assets/js/state.js    save, calendar clock, meat economy, quests
 assets/js/battle.js   pure battle engine — no DOM, no state, fully testable
+assets/js/dojo.js     quiz scoring, sparring partner, script placeholders (pure)
 assets/js/ui.js       views and event delegation
 assets/js/main.js     fetch data, hydrate, hand off
 ```
@@ -65,6 +86,26 @@ renderer builds every dragon from the same parts, tinted by type and
 proportioned by life stage. Battle wear (scars, torn wings, extra horns, armour
 plating, a lit eye) is driven by numbers in `_data/stages.yml`, so a grandbeast
 looks like a veteran without anyone drawing one.
+
+### The dojo
+
+Everything The Solar One says, the quiz and the sparring partners live in
+`_data/dojo.yml`. Each quiz answer names a starter type; the most-picked type
+wins and ties go to the most recent pick. The validator checks that every
+starter can be reached, that each sparring partner is weak to its starter, and
+that the script only uses known placeholders. Solar Smasher is marked
+`mentor: true` in `dragons.yml`, which keeps it out of the wilds and lets it
+carry its own palette (with `stars: true` for the galaxy hide).
+
+Saves from before 1.1.0 keep all their progress: `state.js` adds the missing
+`dojo` block when it loads them, and players who already own dragons see a
+one-time invitation with a Skip button.
+
+### Versioning
+
+`VERSION` holds the game version (shown in the page footer) and `CHANGELOG.md`
+says what changed. Bump the minor number for features, the patch number for
+fixes.
 
 ### Balance
 

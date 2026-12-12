@@ -1,6 +1,9 @@
 # Every dragon has exactly one type. Learnset ages must be >= 1, and every
 # dragon needs a move available at age 1 or it cannot fight when it hatches.
 # `tame_cost` is the meat thrown to tame a wild one. Starters are free.
+# `mentor: true` marks a dragon that belongs to a dojo master: it never appears
+# in the wilds, can never be tamed, and may carry its own `palette`, which
+# overrides the type colours (`stars: true` adds a starfield to the hide).
 
 - id: wildfire
   name: Wildfire
@@ -217,3 +220,23 @@
     - {move: shadow_kick, age: 16}
     - {move: dark_poles, age: 30}
     - {move: dark_blade, age: 50}
+
+- id: solar_smasher
+  name: Solar Smasher
+  type: gravity
+  starter: false
+  mentor: true
+  tame_cost: 0
+  base: {hp: 96, atk: 98, def: 88, spd: 72}
+  palette:
+    body: "#2c2470"
+    light: "#6a4fc4"
+    accent: "#ffcf5c"
+    glow: "#ffb13b"
+    stars: true
+  learnset:
+    - {move: sun_kick, age: 1}
+    - {move: galaxy_smash, age: 30}
+    - {move: gravity_hammer, age: 40}
+    - {move: galaxy_takedown, age: 55}
+    - {move: solar_destroyer, age: 80}

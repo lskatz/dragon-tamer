@@ -9,6 +9,8 @@ plugins: []
 exclude:
   - Makefile
   - README.md
+  - CHANGELOG.md
+  - VERSION
   - tools/
   - Gemfile
   - Gemfile.lock

@@ -1,6 +1,7 @@
 # Life stages. `min_age` is inclusive; the last stage runs to infinity.
 # Everything under `render` is consumed directly by assets/js/dragon.js —
-# it drives both size and accumulated battle wear.
+# it drives both size and accumulated battle wear. `plates` and `runes` are
+# optional and default to false; only the Titan uses them.
 
 - id: baby
   name: Baby
@@ -69,3 +70,22 @@
     eye: glow
     blade: true
     horn_count: 3
+
+- id: titan
+  name: Titan
+  min_age: 150
+  render:
+    scale: 1.38
+    head: 0.92
+    neck: 1.38
+    wing: 1.72
+    horn: 1.85
+    spikes: 0
+    scars: 5
+    armor: true
+    tears: 0
+    eye: glow
+    blade: true
+    horn_count: 4
+    plates: true
+    runes: true

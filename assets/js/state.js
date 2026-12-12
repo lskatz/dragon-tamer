@@ -40,7 +40,17 @@ export function newSave() {
     quests: { feed_adult: false, teach_move: false, four_types: false },
     rite: false,
     flags: { fedAnAdult: false, taughtStarterMove: false },
+    // offered: the dojo has been offered (or taken) — stop showing the invite.
+    // graduated: finished the training at least once.
+    // practicePaid: the one-time sparring reward has been paid.
+    dojo: { offered: false, graduated: false, practicePaid: false },
   };
+}
+
+/** Fill in fields added after a save was written, without touching progress. */
+function migrate(s) {
+  if (!s.dojo) s.dojo = { offered: false, graduated: false, practicePaid: false };
+  return s;
 }
 
 export function load() {
@@ -52,6 +62,7 @@ export function load() {
     save = newSave();
   }
   if (save.v !== 1) save = newSave();
+  migrate(save);
   return save;
 }
 
@@ -116,7 +127,12 @@ export function stageFor(age) {
 }
 
 export function paletteFor(dragon) {
-  return game.types[game.dragons[dragon.species].type].palette;
+  const species = game.dragons[dragon.species];
+  return species.palette || game.types[species.type].palette;
+}
+
+export function isTitan(age) {
+  return age >= game.rules.titan_age;
 }
 
 /** Moves this dragon is old enough to know, whether equipped or not. */
@@ -153,11 +169,16 @@ export function feed(dragonUid) {
   if (dragon.age >= meatCeiling()) {
     return "This dragon will not grow further until you earn the Rite.";
   }
+  const wasTitan = isTitan(dragon.age);
   save.meat -= 1;
   dragon.age += game.rules.growth.meat_per_year;
   if (dragon.age >= game.rules.adult_age) save.flags.fedAnAdult = true;
   checkQuests();
   persist();
+  if (!wasTitan && isTitan(dragon.age)) {
+    const name = game.dragons[dragon.species].name;
+    return `Grew to age ${dragon.age}. ${game.dojo.master}'s voice echoes from ${game.dojo.school}: "${name} awakens as a Titan!"`;
+  }
   return `Grew to age ${dragon.age}.`;
 }
 
@@ -213,6 +234,20 @@ export function checkQuests() {
   }
   if (newly.length) persist();
   return newly;
+}
+
+export function setDojo(fields) {
+  Object.assign(save.dojo, fields);
+  persist();
+}
+
+/** Pay the sparring reward the first time only. Returns the meat paid. */
+export function payPractice() {
+  if (save.dojo.practicePaid) return 0;
+  save.dojo.practicePaid = true;
+  save.meat += game.rules.meat.dojo_practice_win;
+  persist();
+  return game.rules.meat.dojo_practice_win;
 }
 
 export function addMeat(n) {

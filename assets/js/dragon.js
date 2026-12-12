@@ -6,6 +6,10 @@
  *
  * drawDragon() returns an SVG fragment string positioned so the feet land on
  * `groundY` and the body is centred on `cx`.
+ *
+ * Titan extras (both optional in the stage render block): `plates` lays rock
+ * armour along the back and shoulders, `runes` cuts glowing cracks into the
+ * hide. A palette with `stars: true` (mentor dragons) adds a starfield.
  */
 
 const SCAR_OFFSETS = [
@@ -24,6 +28,63 @@ function shade(hex, factor) {
   const g = Math.round(((n >> 8) & 255) * factor);
   const b = Math.round((n & 255) * factor);
   return "#" + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+}
+
+/** Mix a colour toward white; `t` is 0 (unchanged) to 1 (white). */
+function lighten(hex, t) {
+  const n = parseInt(hex.slice(1), 16);
+  const mix = (c) => Math.round(c + (255 - c) * t);
+  const r = mix((n >> 16) & 255);
+  const g = mix((n >> 8) & 255);
+  const b = mix(n & 255);
+  return "#" + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+}
+
+/** Deterministic random numbers, so a dragon looks the same on every render. */
+function seeded(seed) {
+  let x = seed;
+  return () => {
+    x = (x * 9301 + 49297) % 233280;
+    return x / 233280;
+  };
+}
+
+/** Scatter stars inside an ellipse. */
+function stars(cx, cy, rx, ry, count, s, rnd, accent) {
+  let o = "";
+  for (let i = 0; i < count; i++) {
+    const a = rnd() * Math.PI * 2;
+    const d = Math.sqrt(rnd()) * 0.88;
+    const x = cx + Math.cos(a) * rx * d;
+    const y = cy + Math.sin(a) * ry * d;
+    if (i % 7 === 0) {
+      const k = (1.6 + rnd() * 1.4) * s;
+      o +=
+        `<path fill="${accent}" opacity=".9" d="M${x} ${y - k * 1.8}L${x + k * 0.35} ${y - k * 0.35}` +
+        `L${x + k * 1.8} ${y}L${x + k * 0.35} ${y + k * 0.35}L${x} ${y + k * 1.8}` +
+        `L${x - k * 0.35} ${y + k * 0.35}L${x - k * 1.8} ${y}L${x - k * 0.35} ${y - k * 0.35}Z"/>`;
+    } else {
+      o += `<circle cx="${x}" cy="${y}" r="${(0.5 + rnd() * 0.9) * s}" fill="#fff" opacity="${0.45 + rnd() * 0.5}"/>`;
+    }
+  }
+  return o;
+}
+
+/** A glowing crack: a soft wide stroke under a thin bright one. */
+function rune(d, s, glow) {
+  return (
+    `<path d="${d}" stroke="${glow}" stroke-width="${4.6 * s}" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity=".5"/>` +
+    `<path d="${d}" stroke="${lighten(glow, 0.6)}" stroke-width="${1.5 * s}" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`
+  );
+}
+
+/** An irregular slab of rock, used for Titan armour. */
+function rock(x, y, w, h, fill, edge, s) {
+  return (
+    `<path fill="${fill}" stroke="${edge}" stroke-width="${1.2 * s}" stroke-linejoin="round" ` +
+    `d="M${x - w * 0.5} ${y + h * 0.15}L${x - w * 0.32} ${y - h * 0.6}L${x + w * 0.05} ${y - h}` +
+    `L${x + w * 0.45} ${y - h * 0.5}L${x + w * 0.5} ${y + h * 0.2}Z"/>`
+  );
 }
 
 function horn(bx, by, len, thickness, colour) {
@@ -82,6 +143,8 @@ export function drawDragon(cx, groundY, r, palette) {
   const accent = palette.accent;
   const dark = shade(body, 0.72);
   const scarColour = "#f0e6d2";
+  const glow = palette.glow || accent;
+  const rnd = seeded(41);
 
   const bodyY = groundY - 40 * s;
   const haunchX = cx - 21 * s;
@@ -111,6 +174,9 @@ export function drawDragon(cx, groundY, r, palette) {
   }
 
   o += wing(shoulderX - 6 * s, shoulderY + 2 * s, w * 0.9, r.tears, shade(light, 0.62), shade(body, 0.5));
+  if (palette.stars) {
+    o += stars(shoulderX + 6 * s * w, shoulderY - 32 * s * w, 9 * w, 18 * w, 8, s, rnd, accent);
+  }
   o += leg(cx - 4 * s, groundY, bodyY, s, dark, shade(accent, 0.8));
 
   // torso: three overlapping shapes in one colour read as a single silhouette
@@ -143,7 +209,23 @@ export function drawDragon(cx, groundY, r, palette) {
       `fill="${shade(body, 0.7)}" stroke="${accent}" stroke-width="${1.3 * s}"/>`;
   }
 
+  if (r.runes) {
+    o += rune(
+      `M${haunchX - haunchR * 0.6} ${bodyY - haunchR * 0.35}l${7 * s} ${5 * s}l${-3 * s} ${7 * s}l${9 * s} ${4 * s}` +
+      `M${haunchX + haunchR * 0.15} ${bodyY - haunchR * 0.55}l${4 * s} ${8 * s}l${8 * s} ${-2 * s}l${3 * s} ${9 * s}` +
+      `M${chestX - chestR * 0.4} ${bodyY - chestR * 0.6}l${5 * s} ${6 * s}l${-2 * s} ${8 * s}`,
+      s,
+      glow
+    );
+    // a molten heart glowing through the chest
+    o += `<circle cx="${chestX + chestR * 0.1}" cy="${bodyY + 2 * s}" r="${7 * s}" fill="${glow}" opacity=".22"/>`;
+    o += `<circle cx="${chestX + chestR * 0.1}" cy="${bodyY + 2 * s}" r="${3.2 * s}" fill="${lighten(glow, 0.5)}" opacity=".85"/>`;
+  }
+
   o += leg(cx + 9 * s, groundY, bodyY, s, body, accent);
+  if (r.runes) {
+    o += rune(`M${cx + 9 * s} ${bodyY + 10 * s}l${-3 * s} ${9 * s}l${4 * s} ${7 * s}`, s, glow);
+  }
 
   // spine spikes
   for (let i = 0; i < r.spikes; i++) {
@@ -154,6 +236,28 @@ export function drawDragon(cx, groundY, r, palette) {
     o += `<path fill="${accent}" d="M${sx} ${sy + 2 * s}L${sx - 2.5 * s} ${sy - h}L${sx + 4.5 * s} ${sy + s}Z"/>`;
   }
 
+  if (r.plates) {
+    // rock slabs along the spine, tallest over the shoulders
+    const slab = shade(body, 0.55);
+    const edge = shade(accent, 0.75);
+    for (let i = 0; i < 6; i++) {
+      const f = i / 5;
+      const px = haunchX - haunchR * 0.6 + f * (chestX - haunchX + haunchR * 0.75);
+      const py = bodyY - (haunchR * 0.92 - f * (haunchR - chestR)) + 3 * s;
+      const h = (9 + 7 * Math.sin(f * Math.PI)) * s;
+      o += rock(px, py, 12 * s, h, slab, edge, s);
+    }
+    // boulder pauldron on the shoulder and a plate over the haunch
+    o += rock(shoulderX - 2 * s, shoulderY + 10 * s, 24 * s, 16 * s, shade(body, 0.62), edge, s);
+    o += rock(haunchX - 4 * s, bodyY - 2 * s, 26 * s, 13 * s, shade(body, 0.66), edge, s);
+  }
+
+  // drawn after the armour so the starfield still shows on a Titan
+  if (palette.stars) {
+    o += stars(haunchX, bodyY + 4 * s, haunchR * 0.85, haunchR * 0.5, 20, s, rnd, accent);
+    o += stars(chestX, bodyY + 2 * s, chestR * 0.75, chestR * 0.5, 9, s, rnd, accent);
+  }
+
   // neck
   o +=
     `<path fill="${body}" d="M${chestX - 2 * s} ${bodyY - chestR * 0.8}` +
@@ -161,7 +265,19 @@ export function drawDragon(cx, groundY, r, palette) {
     `L${headX - headR * 0.1} ${headY + headR * 1.25}` +
     `Q${headX - headR * 1.4} ${headY + headR * 1.4} ${chestX + chestR * 0.95} ${bodyY - chestR * 0.05}Z"/>`;
 
+  if (r.runes) {
+    o += rune(
+      `M${chestX + chestR * 0.3} ${bodyY - chestR * 0.9}` +
+      `Q${headX - headR * 1.6} ${headY + headR * 0.6} ${headX - headR * 0.9} ${headY + headR * 0.9}`,
+      s,
+      glow
+    );
+  }
+
   o += wing(shoulderX + 4 * s, shoulderY - 2 * s, w, r.tears, light, shade(body, 0.62));
+  if (palette.stars) {
+    o += stars(shoulderX + 4 * s + 12 * w, shoulderY - 2 * s - 32 * w, 10 * w, 19 * w, 12, s, rnd, accent);
+  }
 
   // head
   o += `<ellipse cx="${headX}" cy="${headY}" rx="${headR * 1.2}" ry="${headR * 0.96}" fill="${body}"/>`;
@@ -197,6 +313,20 @@ export function drawDragon(cx, groundY, r, palette) {
     o +=
       `<ellipse cx="${headX - headR * 0.35 - hornLen * 0.3}" cy="${headY - headR * 0.62 - hornLen * 0.42}" ` +
       `rx="${4.2 * s}" ry="${2.6 * s}" fill="none" stroke="#e8d9a8" stroke-width="${1.8 * s}"/>`;
+  }
+
+  if (r.horn_count > 3) {
+    // a crown: one more great horn swept back, and a ridge of points between
+    o += horn(headX - headR * 1.0, headY - headR * 0.05, hornLen * 0.62, 2.2 * s, shade(accent, 0.8));
+    for (let i = 0; i < 3; i++) {
+      const bx = headX - headR * (0.6 - i * 0.32);
+      const by = headY - headR * (0.82 + (i === 1 ? 0.06 : 0));
+      o += `<path fill="${accent}" d="M${bx - 2 * s} ${by + 2 * s}L${bx + 1.5 * s} ${by - 9 * s}L${bx + 4 * s} ${by + 2 * s}Z"/>`;
+    }
+  }
+
+  if (r.runes) {
+    o += `<circle cx="${headX + headR * 0.52}" cy="${headY - headR * 0.1}" r="${headR * 0.62}" fill="${glow}" opacity=".3"/>`;
   }
 
   if (r.eye === "soft") {
