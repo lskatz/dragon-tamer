@@ -149,6 +149,120 @@ h3 { font-size: 1.05rem; margin: var(--space-2) 0 var(--space-1); }
 .loading, .error { padding: var(--space-3) 0; }
 .error pre { background: var(--card); padding: var(--space-1); border-radius: var(--radius); overflow-x: auto; }
 
+/* ---------- keyboard hints ---------- */
+
+kbd {
+  display: inline-block;
+  min-width: 1.5em;
+  padding: 0 0.35em;
+  border: 1px solid var(--edge);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  background: var(--parchment);
+  font: 0.75rem/1.5 ui-monospace, Menlo, Consolas, monospace;
+  text-align: center;
+  color: var(--ink-soft);
+}
+button.on kbd { background: transparent; color: var(--card); border-color: var(--card); }
+button.quiet { border-color: transparent; background: transparent; color: var(--ink-soft); }
+
+/* ---------- Sunforge Dojo ---------- */
+
+:root {
+  --night: #1f1a4d;
+  --sun: #ffcf5c;
+}
+
+.dojo h2 .small { font-weight: normal; }
+
+.speech {
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--edge);
+  border-left: 5px solid var(--sun);
+  border-radius: var(--radius);
+  padding: var(--space-1) var(--space-2);
+  margin: var(--space-1) 0;
+  max-width: 62ch;
+}
+.speech p { margin: 0.3rem 0; }
+.speech .speaker {
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.speech .speaker::before {
+  content: "";
+  display: inline-block;
+  width: 0.7em;
+  height: 0.7em;
+  margin-right: 0.45em;
+  border-radius: 50%;
+  background: var(--sun);
+  box-shadow: 0 0 0 2px rgba(255, 207, 92, 0.35), 0 0 6px 2px rgba(255, 177, 59, 0.6);
+  vertical-align: -0.05em;
+}
+
+.mentor {
+  margin: 0;
+  padding: var(--space-1);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(circle at 62% 38%, #fff3c4 0, #ffd987 18%, rgba(255, 190, 110, 0.55) 34%, transparent 58%),
+    linear-gradient(180deg, #8f7ad6 0%, #3b2f7a 75%, var(--night) 100%);
+  text-align: center;
+}
+.mentor figcaption { color: #e9e4ff; font-size: 0.85rem; padding-bottom: 0.3rem; }
+
+.widget { display: grid; gap: var(--space-1); justify-items: center; }
+
+.mock-moves { display: grid; gap: 0.4rem; width: 100%; max-width: 340px; }
+.mock {
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  background: var(--card);
+  padding: 0.35em 0.8em;
+  box-shadow: 0 0 0 3px rgba(184, 137, 58, 0.35);
+}
+.mock.empty { box-shadow: none; opacity: 0.7; }
+
+.typechart { list-style: none; padding: 0; margin: 0; width: 100%; max-width: 340px; }
+.typechart li { padding: 0.25rem 0.5rem; border-bottom: 1px solid var(--edge); }
+.typechart li.mine { background: var(--card); box-shadow: inset 4px 0 0 var(--gold); }
+.typechart .type { display: inline; }
+
+.keys, .titans { border-collapse: collapse; }
+.keys td, .titans td { padding: 0.25rem 0.75rem 0.25rem 0; border-bottom: 1px solid var(--edge); vertical-align: top; }
+
+.answers { display: grid; gap: var(--space-1); max-width: 62ch; }
+.answers button { text-align: left; }
+
+.invite {
+  background: linear-gradient(90deg, rgba(255, 207, 92, 0.18), transparent);
+  border: 1px solid var(--gold);
+  border-radius: var(--radius);
+  padding: var(--space-1) var(--space-2);
+  margin-top: var(--space-2);
+}
+.invite .speech { border-color: var(--edge); border-left-color: var(--sun); }
+.invite .row { display: flex; gap: var(--space-1); flex-wrap: wrap; }
+
+.dojo .row, section > .row { display: flex; gap: var(--space-1); flex-wrap: wrap; margin: var(--space-1) 0; }
+
+/* ---------- Titans ---------- */
+
+.pill-titan {
+  background: var(--night);
+  color: var(--sun);
+  border-color: var(--sun);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.card-titan { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(255, 207, 92, 0.45); }
+
+.foot { text-align: center; margin: var(--space-3) 0 var(--space-1); }
+
 @media (prefers-reduced-motion: reduce) {
   .hp-fill { transition: none; }
 }

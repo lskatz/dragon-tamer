@@ -18,9 +18,17 @@ export function statsFor(species, age) {
   };
 }
 
+/** A Titan's stats are multiplied by rules.titan_stat_bonus. */
+export function isTitan(game, age) {
+  return age >= game.rules.titan_age;
+}
+
 export function makeCombatant(game, speciesId, age, moveIds, name) {
   const species = game.dragons[speciesId];
   const stats = statsFor(species, age);
+  if (isTitan(game, age)) {
+    for (const k of Object.keys(stats)) stats[k] = Math.round(stats[k] * game.rules.titan_stat_bonus);
+  }
   return {
     speciesId,
     name: name || species.name,
@@ -117,7 +125,8 @@ export function firstMover(a, b, rng = Math.random) {
 
 /** Build a wild opponent scaled near the player's dragon. */
 export function makeWild(game, playerAge, rng = Math.random) {
-  const pool = Object.values(game.dragons);
+  // Mentor dragons belong to dojo masters and never roam the wilds.
+  const pool = Object.values(game.dragons).filter((d) => !d.mentor);
   const species = pool[Math.floor(rng() * pool.length)];
   const age = Math.max(1, Math.round(playerAge * (0.8 + rng() * 0.5)));
   const moves = species.learnset

@@ -4,6 +4,8 @@ start_age: 10          # the prologue covers years 0-9
 years_per_day: 1       # one real calendar day advances the player one year
 adult_age: 30
 grandbeast_age: 100
+titan_age: 150         # a dragon this old awakens as a Titan
+titan_stat_bonus: 1.25 # every battle stat is multiplied by this once a Titan
 
 meat:
   daily_allowance: 3   # granted once per calendar day
@@ -11,6 +13,7 @@ meat:
   per_battle_loss: 1
   per_hunt: 2          # hunting minigame, once per day
   hunts_per_day: 3
+  dojo_practice_win: 3 # paid once, the first time the dojo sparring match is won
 
 growth:
   meat_per_year: 1     # one meat ages a dragon by one year
